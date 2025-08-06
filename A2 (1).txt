@@ -1,0 +1,122 @@
+
+// Assignment 2-String Operations without using built-in function
+Menu driven program for operations
+1.Sting Length
+2.String concatenation
+3.Reverse Sting
+4.Sting Palindrome
+
+
+#include <iostream>                                   // for input and output fun
+using namespace std;                           // to avoid using std:: before cin,cout
+
+//Function to calculate length of string
+
+int stringLength(char str[]) {
+    int i = 0;
+    while (str[i] != '\0') {                                     //Loop until null character
+        i++; // increment counter
+    }
+    return i; // return total count
+}
+
+// Function to concatenate Two strings
+
+void concatenate(char str1[], char str2[]) {
+    int i = 0, j = 0;
+    while (str1[i] != '\0') {
+        i++;
+    }
+	//copy characters of second string to first
+    while (str2[j] != '\0') {
+        str1[i] = str2[j];
+        i++; j++;
+    }
+    str1[i] = '\0';                                          // add null terminator at the end
+
+    cout << "Concatenated String: " << str1 << endl;
+}
+
+//functon to reverse a string
+
+void reverseString(char str[]) {
+    int len = stringLength(str);                                    // Find length
+    cout << "Reversed String: ";
+    for (int i = len - 1; i >= 0; i--) {                      // Print from end to start
+        cout << str[i];
+    }
+    cout << endl;
+}
+
+// function to check whether a string is palindrome
+
+void checkPalindrome(char str[]) {
+    int len = stringLength(str);
+    bool isPalindrome = true;
+    for (int i = 0; i < len / 2; i++) {
+        if (str[i] != str[len - i - 1]) {                      // compare characters from both ends
+            isPalindrome = false;
+            break;
+        }
+    }
+    if (isPalindrome)
+        cout << "The string is a Palindrome.\n";
+    else
+        cout << "The string is NOT a Palindrome.\n";
+}
+// main function Starting point of program
+int main() {
+    char str1[100], str2[100];                           // Declare two characters arrays for string
+    int choice;
+
+    do {
+        cout << "\nMenu:\n";
+        cout << "1. Calculate Length of String\n";
+        cout << "2. Concatenate Two Strings\n";
+        cout << "3. Reverse a String\n";
+        cout << "4. Check Palindrome\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;                                  // read users choice
+        cin.ignore();                              // To ignore leftover newline character
+
+        switch (choice) {
+            case 1:
+                cout << "Enter the string: ";
+                cin.getline(str1, 100);                       // read line of string
+                cout << "Length: " << stringLength(str1) << endl;
+                break;
+
+            case 2:
+                cout << "Enter first string: ";
+                cin.getline(str1, 100);
+                cout << "Enter second string: ";
+                cin.getline(str2, 100);
+                concatenate(str1, str2);                     // call concatenate function
+                break;
+
+            case 3:
+                cout << "Enter the string: ";
+                cin.getline(str1, 100);
+                reverseString(str1);                       // reverse function call
+                break;
+
+            case 4:
+                cout << "Enter the string: ";
+                cin.getline(str1, 100);
+                checkPalindrome(str1);                  // palindrome function call
+                break;
+
+            case 5:
+                cout << "Exiting program.\n";
+                break;
+
+            default:
+                cout << "Invalid choice. Try again.\n";
+        }
+
+    } while (choice != 5); // read until user choose to exit
+
+    return 0;
+}
+ 
